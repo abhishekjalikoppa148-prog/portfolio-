@@ -13,31 +13,36 @@ export function Navbar() {
   const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
+    const updateActiveAndScroll = () => {
+      setScrolled(window.scrollY > 24);
 
-    const sections = NAV_LINKS.map((l) => document.getElementById(l.id)).filter(
-      Boolean
-    ) as HTMLElement[];
+      const nearBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 60;
+      if (nearBottom) {
+        setActiveId("contact");
+        return;
+      }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target?.id) {
-          setActiveId(visible[0].target.id);
+      let current = NAV_LINKS[0].id;
+      for (const link of NAV_LINKS) {
+        const el = document.getElementById(link.id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= 160) {
+          current = link.id;
         }
-      },
-      { rootMargin: "-30% 0px -55% 0px", threshold: [0.1, 0.25, 0.5] }
-    );
+      }
+      setActiveId(current);
+    };
 
-    sections.forEach((sec) => observer.observe(sec));
+    updateActiveAndScroll();
+    window.addEventListener("scroll", updateActiveAndScroll, { passive: true });
+    window.addEventListener("resize", updateActiveAndScroll);
 
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      observer.disconnect();
+      window.removeEventListener("scroll", updateActiveAndScroll);
+      window.removeEventListener("resize", updateActiveAndScroll);
     };
   }, []);
 
@@ -51,10 +56,10 @@ export function Navbar() {
     >
       <nav
         aria-label="Primary navigation"
-        className={`mx-auto flex max-w-7xl items-center justify-between rounded-full px-4 sm:px-6 py-2.5 transition-all duration-300 ${
+        className={`mx-auto flex max-w-7xl items-center justify-between rounded-full px-4 sm:px-6 py-2.5 transition-all duration-300 border border-[var(--border-subtle)] ${
           scrolled
-            ? "luxury-glass shadow-[0_14px_40px_-14px_rgba(30,30,34,0.18)]"
-            : "bg-[var(--surface)]/55 backdrop-blur-md border border-[var(--border-subtle)]"
+            ? "bg-[#faf9f6]/92 dark:bg-[#161513]/92 backdrop-blur-xl shadow-[0_14px_40px_-14px_rgba(30,30,34,0.22)]"
+            : "bg-[#faf9f6]/80 dark:bg-[#161513]/80 backdrop-blur-md"
         }`}
       >
         {/* Brand mark */}
@@ -88,7 +93,7 @@ export function Navbar() {
                     <motion.span
                       layoutId="nav-active-pill"
                       transition={{ type: "spring", stiffness: 360, damping: 30 }}
-                      className="absolute inset-0 -z-10 rounded-full border border-[#c9a96e]/50 bg-gradient-to-r from-[#e7d1a1]/30 to-[#c9a96e]/15"
+                      className="absolute inset-0 -z-10 rounded-full border border-[#c9a96e]/50 bg-gradient-to-r from-[#e7d1a1]/35 to-[#c9a96e]/15"
                     />
                   )}
                   {link.label}
@@ -104,7 +109,7 @@ export function Navbar() {
             type="button"
             onClick={toggleTheme}
             aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] text-[var(--text-primary)] transition hover:-translate-y-0.5 hover:border-[#c9a96e]"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--surface-solid)] text-[var(--text-primary)] transition hover:-translate-y-0.5 hover:border-[#c9a96e]"
           >
             {theme === "light" ? (
               <Moon className="h-4 w-4 text-[var(--accent-gold-strong)]" />
@@ -127,7 +132,7 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileOpen}
-            className="flex lg:hidden h-9 w-9 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] text-[var(--text-primary)]"
+            className="flex lg:hidden h-9 w-9 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--surface-solid)] text-[var(--text-primary)]"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -142,7 +147,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.22 }}
-            className="mx-auto mt-2 max-w-7xl rounded-3xl p-4 luxury-glass lg:hidden"
+            className="mx-auto mt-2 max-w-7xl rounded-3xl border border-[var(--border-subtle)] bg-[#faf9f6]/96 dark:bg-[#161513]/96 p-4 shadow-2xl backdrop-blur-xl lg:hidden"
           >
             <ul className="grid grid-cols-2 gap-2">
               {NAV_LINKS.map((link) => {

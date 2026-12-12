@@ -58,13 +58,13 @@ function ProjectCard3D({
             sizes="(max-width: 1024px) 95vw, 580px"
             className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
-          <div className="absolute top-3 left-3 rounded-full border border-[#c9a96e]/50 bg-[#1e1e22]/85 px-3.5 py-1 text-[11px] font-[family-name:var(--font-jetbrains)] uppercase tracking-wider text-[#e7d1a1] backdrop-blur-md">
-            {project.category}
-          </div>
         </div>
 
         {/* Title & Description */}
         <div className="mt-6 flex-1">
+          <div className="mb-3 inline-flex items-center rounded-full border border-[#c9a96e]/45 bg-[var(--bg-secondary)]/85 px-3.5 py-1 text-[11px] font-[family-name:var(--font-jetbrains)] uppercase tracking-wider text-[var(--accent-gold-strong)]">
+            {project.category}
+          </div>
           <h3 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-semibold text-[var(--text-primary)]">
             {project.title}
           </h3>

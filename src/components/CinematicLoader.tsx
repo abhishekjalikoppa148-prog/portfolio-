@@ -103,8 +103,8 @@ export function CinematicLoader() {
     let rafId = 0;
 
     const tick = (now: number) => {
-      const elapsed = now - start;
-      const pct = Math.min(100, Math.round((elapsed / duration) * 100));
+      const elapsed = Math.max(0, now - start);
+      const pct = Math.max(0, Math.min(100, Math.round((elapsed / duration) * 100)));
       setProgress(pct);
       if (elapsed < duration) {
         rafId = requestAnimationFrame(tick);
