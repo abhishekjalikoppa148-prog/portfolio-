@@ -1,0 +1,40 @@
+<svg width="720" height="840" viewBox="0 0 720 840" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgHero" x1="0" y1="0" x2="720" y2="840" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF7F0"/>
+      <stop offset="55%" stop-color="#F1EADF"/>
+      <stop offset="100%" stop-color="#E5DAC6"/>
+    </linearGradient>
+    <linearGradient id="goldRing" x1="120" y1="100" x2="600" y2="740" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DFC48C"/>
+      <stop offset="50%" stop-color="#B8924A"/>
+      <stop offset="100%" stop-color="#E7D1A1"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="40%" r="48%">
+      <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#D4AF37" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="suit" x1="360" y1="450" x2="360" y2="810" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2D2D33"/>
+      <stop offset="100%" stop-color="#19191D"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="840" rx="36" fill="url(#bgHero)"/>
+  <circle cx="360" cy="340" r="280" fill="url(#halo)"/>
+  <circle cx="360" cy="360" r="265" stroke="url(#goldRing)" stroke-width="1.5" stroke-dasharray="6 8" opacity="0.7"/>
+  <circle cx="360" cy="360" r="225" stroke="url(#goldRing)" stroke-width="1" opacity="0.4"/>
+  <!-- Architectural grid accents -->
+  <path d="M84 120H148M84 120V184" stroke="#B8924A" stroke-width="2" opacity="0.6"/>
+  <path d="M636 720H572M636 720V656" stroke="#B8924A" stroke-width="2" opacity="0.6"/>
+  <!-- Minimalist luxury editorial silhouette -->
+  <path d="M170 790C178 632 252 544 360 544C468 544 542 632 550 790H170Z" fill="url(#suit)"/>
+  <path d="M312 544L360 638L408 544" fill="#FAF7F0" opacity="0.92"/>
+  <path d="M342 560L360 618L378 560" stroke="#C9A96E" stroke-width="3"/>
+  <rect x="322" y="466" width="76" height="92" rx="36" fill="#D4C2AE"/>
+  <ellipse cx="360" cy="364" rx="94" ry="116" fill="#DFCEBA"/>
+  <path d="M266 348C266 276 306 232 362 232C418 232 454 276 454 348C440 310 408 292 360 292C312 292 280 312 266 348Z" fill="#232328"/>
+  <!-- Editorial label -->
+  <rect x="190" y="718" width="340" height="58" rx="29" fill="#FAF9F6" fill-opacity="0.92" stroke="#C9A96E" stroke-width="1.2"/>
+  <text x="360" y="744" text-anchor="middle" fill="#1E1E22" font-family="Georgia, serif" font-size="18" font-weight="600" letter-spacing="2">ABHISHEK J.</text>
+  <text x="360" y="764" text-anchor="middle" fill="#8D6E33" font-family="sans-serif" font-size="11" letter-spacing="1.6">PROFILE PHOTO PLACEHOLDER</text>
+</svg>
